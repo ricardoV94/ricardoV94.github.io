@@ -1,0 +1,107 @@
+.value-example {
+  --plot-font: "DejaVu Sans", var(--font-body);
+  --controls-inset: 1rem;
+  margin: 2rem 0 2.5rem;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .35rem 1rem;
+  align-items: baseline;
+}
+.value-example:has(.plot-controls)::before {
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: end;
+  border-bottom: var(--figure-tab-rule);
+  pointer-events: none;
+}
+.value-example figcaption {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: .25rem;
+  font: 700 clamp(1.05rem, 2.1vw, 1.25rem)/1.2 var(--plot-font);
+  color: #17242b;
+}
+.value-example small {
+  grid-column: 1 / -1;
+  display: block;
+  margin-top: .5rem;
+  color: var(--muted);
+  font-size: .79rem;
+}
+.plot-controls {
+  grid-column: 2;
+  grid-row: 1;
+  place-self: end;
+  margin-inline-end: var(--controls-inset);
+}
+.plot-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.plot-display { grid-column: 1 / -1; min-width: 0; }
+.plot-display > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plot-display svg text { font: 12px var(--plot-font); }
+.plot-display svg .plot-labels text { font-size: 13px; font-weight: 600; }
+.plot-display svg .plot-value .plot-caption { font-size: 12px; font-weight: 400; fill: #4d606a; }
+.plot-display .plot-highlights { stroke: white; stroke-width: 1.1px; }
+.plot-axis { stroke: #b6c1c6; }
+.plot-x-grid, .plot-y-grid { stroke: #e1e6e8; }
+.plot-display svg .plot-unit { fill: #4d606a; font-size: 13px; font-weight: 400; }
+.plot-display svg g[aria-hidden] { fill: #4d606a; }
+.plot-display svg .plot-value { paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round; }
+.value-example[data-view="plot"] :is(.plot-value, .plot-highlights) { visibility: hidden; }
+.value-example .plot-display img { width: 100%; margin: 0; }
+.plot-table {
+  max-height: 286px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--rule);
+}
+.plot-table:focus-visible { outline: 2px solid #2367a6; }
+.plot-table-tools:not([hidden]) {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .45rem;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.plot-table-tools button {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.plot-table-tools button:hover { color: var(--ink); }
+.value-example table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .875rem;
+}
+.value-example :is(th, td) { padding: .3rem .6rem; text-align: right; white-space: nowrap; }
+.value-example th:first-child { text-align: left; }
+.value-example thead th { position: sticky; top: 0; background: white; }
+.value-example tbody th { font-weight: 400; }
+@media (max-width: 34rem) {
+  .value-example { --controls-inset: .5rem; column-gap: .6rem; }
+  .value-example figcaption { font-size: 1rem; }
+  .value-example :is(th, td) { padding: .3rem .22rem; }
+  .value-example table { font-size: .79rem; }
+  .plot-display svg .plot-labels text { font-size: 12px; }
+}
+@media (max-width: 27rem) {
+  .value-example { margin-inline: -1rem; grid-template-columns: minmax(min-content, 1fr) auto; }
+}

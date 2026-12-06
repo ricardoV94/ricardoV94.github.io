@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Dataviz on As long as it adds up to one</title><link>https://ricardov94.github.io/tags/dataviz/</link><description>Recent content in Dataviz on As long as it adds up to one</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://ricardov94.github.io/tags/dataviz/index.xml" rel="self" type="application/rss+xml"/><item><title>Plots with numbers are better than plots are better than tables</title><link>https://ricardov94.github.io/posts/plot_annotations/</link><pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate><guid>https://ricardov94.github.io/posts/plot_annotations/</guid><description>&lt;p&gt;When plotting data, I like to annotate the values of interesting points, such as endpoints, minima and maxima.
+It&amp;rsquo;s giving away the answer that an engaged reader would likely be computing anyway, and removes the complication of following grid lines back to the axes or interpolating between pairs. It&amp;rsquo;s even more useful for non-linear axes.&lt;/p&gt;
+&lt;p&gt;Here are two examples:&lt;/p&gt;
+&lt;link rel="stylesheet" href="plot-annotations.css"&gt;
+&lt;figure class="value-example" id="burned-area"&gt;
+ &lt;figcaption&gt;Area burned in mainland Portugal&lt;/figcaption&gt;
+ &lt;div class="plot-display"&gt;&lt;img src="portugal-burned-area.png" alt="Annual area burned in mainland Portugal from 2001 to 2025, peaking at 539,921 hectares in 2017 and ending at 270,695 hectares in 2025."&gt;&lt;/div&gt;
+ &lt;small&gt;Source · &lt;a href="https://www.pordata.pt/en/portugal/burnt%2Barea%2Band%2Brural%2Bfires%2B%E2%80%93%2Bmainland-1192"&gt;ICNF via Pordata&lt;/a&gt;&lt;/small&gt;
+&lt;/figure&gt;
+&lt;figure class="value-example" id="government-debt"&gt;
+ &lt;figcaption&gt;Government debt as a share of GDP&lt;/figcaption&gt;
+ &lt;div class="plot-display"&gt;&lt;img src="government-debt-to-gdp.png" alt="Government debt from 1995 to 2025. Spain reached its low of 35.7% in 2007. Greece peaked at 209.4% in 2020. In 2025 the ratios were Greece 145.4%, Italy 136.7%, Spain 100.5%, and Portugal 89.2%."&gt;&lt;/div&gt;
+ &lt;small&gt;Source · &lt;a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=en"&gt;Eurostat&lt;/a&gt;&lt;/small&gt;
+&lt;/figure&gt;
+&lt;script defer src="plot-annotations.js"&gt;&lt;/script&gt;
+&lt;p&gt;When I ask agents for such annotations, they tend to draw little arrows connecting the labels to the data points. I find this too much visual clutter and prefer to rely on the order and color alone. If there are many points near each other, we can annotate just the lowest and highest of the bunch.&lt;/p&gt;</description></item></channel></rss>
